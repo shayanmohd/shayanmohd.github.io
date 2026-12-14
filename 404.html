@@ -7,6 +7,10 @@
   var moved = {"blockfall": "blockfall", "bugfix-android": "bugfix", "carbonbook": "carbonbook", "clicktrack-privacy": "clicktrack", "contact-sheet": "contact-sheet", "cropmark": "cropmark", "detour": "detour", "doorway": "doorway", "echodepths": "echodepths", "ferment": "ferment", "greenroom": "greenroom", "heirloom": "heirloom", "inkhorn": "inkhorn", "kickset": "kickset", "kith": "kith", "loopwright": "loopwright", "mutoscope": "mutoscope", "noor-hidayah-legal": "noor-hidayah", "patchwork": "patchwork", "pigment": "pigment", "portwarden": "portwarden", "punchlist": "punchlist", "rainfold": "rainfold", "rowmark": "rowmark", "rucksack": "rucksack", "sentence": "sentence", "sillage": "sillage", "slowglass": "slowglass", "snarewall": "snarewall", "sway": "sway", "thirstday": "thirstday", "umbra": "umbra", "wildergarden": "wildergarden"};
   var policyOnly = ["blockfall", "bugfix", "clicktrack", "noor-hidayah"];
   var parts = location.pathname.split('/');
+  if (parts[1] === 'paid-apps-oct-2026-sites' && parts[2] && ['shiftloom', 'cuefolio', 'frameback', 'tidegrid', 'parcel-gambit'].indexOf(parts[2]) >= 0) {
+    location.replace('https://apps.mohdshayan.com/' + parts[2] + '/' + parts.slice(3).join('/') + location.search + location.hash);
+    return;
+  }
   var slug = moved[parts[1]];
   if (!slug) return;
   var rest = parts.slice(2).join('/');
